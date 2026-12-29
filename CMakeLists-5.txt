@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+
+# flame_3d: 3D-Flamme auf 3 Panels (9x48x3 = 1296 LEDs).
+# Ein ESP32-S3 steuert 9 IS31FL3731 direkt über 2 I2C-Busse.
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(flame_3d)

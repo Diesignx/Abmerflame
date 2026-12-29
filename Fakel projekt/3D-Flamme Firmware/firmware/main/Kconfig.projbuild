@@ -1,0 +1,58 @@
+menu "Flammen-Modul"
+    choice FLAMME_AUFBAU
+        prompt "Aufbau"
+        default FLAMME_TESTMODUL
+        config FLAMME_TESTMODUL
+            bool "Ein Testmodul (ganze Flamme auf 9x16 LEDs)"
+        config FLAMME_VOLL
+            bool "Neun Module hintereinander (9x48x3 LEDs, Varianten A, B, C)"
+        config FLAMME_RUNDUM
+            bool "Neun Module rundum (drei Seiten mit je 9x48 LEDs)"
+        config FLAMME_TISCH
+            bool "Tischfeuer: drei Module rundum (drei Seiten mit je 9x16 LEDs)"
+        config FLAMME_ZWEI
+            bool "Zwei Module Ruecken an Ruecken (zwei Seiten mit je 9x16 LEDs)"
+        config FLAMME_SECHS
+            bool "Sechs Module Ruecken an Ruecken (zwei Seiten mit je 9x48 LEDs)"
+        config FLAMME_KETTE
+            bool "Eine Kette mit drei Modulen (9x48 LEDs, zum Pruefen einer Kette)"
+    endchoice
+    config FLAMME_VARIANTE
+        int "Variante der Module (0 = A, 1 = B, 2 = C)"
+        depends on !FLAMME_VOLL
+        range 0 2
+        default 0
+    config FLAMME_SPI_KHZ
+        int "SPI-Takt in kHz"
+        range 100 10000
+        default 4000
+        help
+            Der Treiber kann bis 12 MHz. 4 MHz laesst Reserve fuer laengere Kabel.
+    config FLAMME_PIN_SCK
+        int "GPIO SCK"
+        default 12
+    config FLAMME_PIN_MOSI
+        int "GPIO MOSI"
+        default 11
+    config FLAMME_PIN_SDB
+        int "GPIO SDB (alle Treiber an/aus)"
+        default 21
+    config FLAMME_PIN_TASTER
+        int "GPIO Taster auf dem Board (gegen GND)"
+        default 0
+    config FLAMME_PIN_TASTER_AUSSEN
+        int "GPIO Taster im Gehaeuse (gegen GND)"
+        default 14
+        help
+            Lampe aus: Druck schaltet sofort ein. Lampe an: kurz = aus, halten = Helligkeit.
+            Nicht GPIO 0 verwenden: Wer den Taster dort beim Einschalten haelt, startet
+            das Board im Flash-Modus. Ohne Taster bleibt der Pin offen, der interne
+            Pull-up haelt ihn auf HIGH.
+    config FLAMME_PIN_TASTER_LED
+        int "GPIO Leuchtring des Tasters (-1 = keiner)"
+        range -1 48
+        default 13
+        help
+            HIGH (3,3 V), solange die Lampe am Strom haengt und aus ist. Hoechstens
+            20 mA, also Leuchtring mit Vorwiderstand oder ueber einen Transistor.
+endmenu
